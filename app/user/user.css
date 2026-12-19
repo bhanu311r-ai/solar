@@ -1,0 +1,47 @@
+[data-sidebar="sidebar"] {background:white;color:#123b36}
+[data-sidebar="menu-button"]:hover {background:#f1f8f6}
+[data-sidebar="menu-button"][data-active="true"] {background:#dcf7eb;color:#006447;font-weight:600}
+[data-sidebar="menu-button"]:focus-visible {outline:2px solid #008361}
+.customer-panel {background:#f4f8f7; color:#102f31}
+.customer-panel h1 {font-size:clamp(30px,3vw,40px);margin:0}
+.customer-panel h2 {font-size:27px;margin:10px 0}
+.customer-panel h3 {font-size:21px;margin:0;letter-spacing:-.035em}
+.request-card {border:1px solid #dae8e2;background:white;border-radius:22px;overflow-wrap:anywhere;min-width:0;gap:18px;box-shadow:0 4px 12px #0b392d04}
+.solar-pipeline {display:flex;margin:12px 0 8px}
+.solar-pipeline li {position:relative;display:flex;flex:1;align-items:center;flex-direction:column;gap:12px;text-align:center;color:#587067;font-size:13px;font-weight:600}
+.solar-pipeline li:not(:last-child)::after {content:"";position:absolute;width:100%;left:50%;top:17px;height:3px;background:#dce9e4}
+.solar-pipeline li[data-done="true"]::after {background:#008462}
+.solar-pipeline li span {display:grid;place-items:center;position:relative;z-index:1;flex:none;width:36px;height:36px;border-radius:50%;border:2px solid #dce9e4;background:#f8fbfa}
+.solar-pipeline li[data-done="true"] span {background:#007e5d;border-color:#007e5d;color:white}
+.solar-pipeline li[aria-current] {color:#006547}
+.solar-pipeline li[aria-current] span {border-color:#008161;background:white;box-shadow:0 0 0 6px #d6f7e9}
+.request-dialog {width:min(650px,94vw);max-width:650px;max-height:92dvh;overflow-y:auto;background:white;border:none;border-radius:22px;padding:26px;gap:8px}
+.request-dialog h2 {margin:0 28px 0 0;font-size:24px}
+.request-dialog #plan {background:white}
+.request-dialog #plan .wrap {width:100%;display:block;padding:12px 0 0}
+.request-dialog #plan .wrap>div:first-child {display:none}
+.request-dialog #plan [data-slot="card"] {padding:0;border:none;box-shadow:none}
+.request-dialog #plan h3 {margin:0;font-size:17px}
+.request-dialog #plan label {display:block}
+@media(max-width:1000px) {
+ .solar-pipeline {flex-direction:column;margin:0}
+ .solar-pipeline li {flex-direction:row;gap:16px;min-height:48px;font-size:14px}
+ .solar-pipeline li:not(:last-child)::after {width:3px;height:100%;left:15px;top:50%}
+ .solar-pipeline li span {height:32px;width:32px}
+ .request-card {padding:18px}
+ .request-dialog {padding:20px 16px}
+}
+
+.profile-dialog {
+  width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);
+  overflow-y:auto;overscroll-behavior:contain;gap:22px;
+  background:#fff;color:#103a36;border:0;border-radius:20px;
+  box-shadow:0 18px 70px #061f2850;
+}
+.profile-dialog h2 {margin:0;font-size:24px;letter-spacing:-.035em;line-height:1.25}
+.profile-dialog p:not([role=alert]) {color:#516962;line-height:1.5;font-size:14px}
+.profile-dialog input {height:44px;border:1px solid #c8d8d2;border-radius:10px;box-shadow:none}
+.profile-dialog input:focus {border-color:#007e5d;box-shadow:0 0 0 1px #007e5d}
+.profile-dialog input[aria-invalid=true] {border-color:#bb1e30}
+.profile-dialog button {min-height:40px;border-radius:10px}
+.profile-dialog > button {width:32px;min-height:32px;display:grid;place-items:center;background:#eff7f4}
