@@ -1,8 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { contactNumbers } from "@/lib/contacts"
-import { Phone, Menu, House, Factory, Columns2, Calculator, ClipboardList, CircleHelp } from "lucide-react"
+import { contacts, phoneLink } from "@/lib/contacts"
+import { Phone, Menu, House, Building2, Factory, Columns2, Calculator, ClipboardList } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink } from "@/components/ui/navigation-menu"
 
@@ -10,16 +10,17 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetDescription } from 
 
 
 
-import { SunfoldMark } from "./sunfold-mark"
+import { CompanyMark } from "./company-mark"
 import { Login } from "@/components/login"
 
 const links = [
   ["home", "Home", House],
-  ["industrial", "Industrial", Factory],
-  ["solutions", "Compare", Columns2],
-  ["calculator", "Calculator", Calculator],
+  ["company", "About", Building2],
+  ["projects", "Projects", Factory],
+  ["industrial", "Solutions", Columns2],
   ["services", "Services", ClipboardList],
-  ["faq", "FAQs", CircleHelp],
+  ["calculator", "Calculator", Calculator],
+  ["contact", "Contact", Phone],
 ] as const
 
 export function Navbar() {
@@ -33,7 +34,8 @@ export function Navbar() {
       const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
       const threshold=(header?.clientHeight ?? 80)+12
       const current = sections.filter(el => el && el.getBoundingClientRect().top <= threshold).at(-1)
-      setActive(bottom ? "faq" : current?.id ?? "home")
+      const enquiry = document.getElementById("requirements")
+      setActive(bottom || (enquiry && enquiry.getBoundingClientRect().top <= threshold) ? "contact" : current?.id ?? "home")
     }
     sync()
     window.addEventListener("scroll", sync, { passive: true })
@@ -63,21 +65,10 @@ export function Navbar() {
 
   return (
     <header className="solar-header">
-      <div className="bg-[#082f32] text-white">
-        <div className="wrap flex items-center justify-center gap-3 sm:justify-end sm:gap-5">
-          <span className="hidden text-xs font-medium text-emerald-200 sm:inline">Talk to our solar team</span>
-          {contactNumbers.map(({href,label},index)=>
-            <a key={href} href={href} className="flex min-h-10 items-center gap-1.5 whitespace-nowrap text-xs font-semibold tabular-nums hover:text-emerald-200 focus-visible:outline-2 focus-visible:outline-emerald-200 sm:gap-2 sm:text-sm lg:min-h-9">
-              {index===1 && <span className="mr-1.5 h-4 w-px bg-white/25 sm:mr-3" aria-hidden/>}
-              <Phone size={14} className="text-emerald-200" aria-hidden/>{label}
-            </a>
-          )}
-        </div>
-      </div>
       <div className="wrap flex h-16 items-center justify-between lg:h-20">
         <Button asChild variant="link" className="solar-brand">
-          <a href="#home" aria-label="Sunfold home">
-            <SunfoldMark/>Sunfold
+          <a href="#home" aria-label="H S Power Systems home">
+            <CompanyMark/>
           </a>
         </Button>
         {navigation(false)}
@@ -88,10 +79,10 @@ export function Navbar() {
           </div>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="size-11 rounded-full lg:hidden" aria-label="Open navigation"><Menu className="size-6"/></Button>
+              <Button variant="ghost" size="icon" className="size-11 rounded-xl border border-white bg-white/80 text-teal-950 shadow-sm lg:hidden" aria-label="Open navigation"><Menu className="size-6"/></Button>
             </SheetTrigger>
             <SheetContent className="mobile-menu z-[80] flex w-[78vw] max-w-[320px] flex-col gap-4 overflow-y-auto border-none bg-white p-4">
-              <SheetTitle className="solar-brand flex items-center"><SunfoldMark/>Sunfold</SheetTitle>
+              <SheetTitle className="solar-brand flex items-center"><CompanyMark/></SheetTitle>
               <SheetDescription className="sr-only">Jump to a section</SheetDescription>
               {navigation(true)}
               <div className="grid gap-3 border-t border-emerald-900/10 pt-5 pb-3">
@@ -100,6 +91,17 @@ export function Navbar() {
               </div>
             </SheetContent>
           </Sheet>
+        </div>
+      </div>
+      <div className="solar-phones text-white">
+        <div className="wrap flex items-center justify-center gap-3 sm:gap-5">
+          <span className="hidden text-xs font-medium text-emerald-200 sm:inline">Talk to our solar team</span>
+          {contacts.map(person=>
+            <a key={person.name} href={phoneLink(person.numbers[0])} aria-label={"Call "+person.name}
+              className="flex min-h-10 items-center gap-1.5 whitespace-nowrap text-xs font-semibold tabular-nums hover:text-emerald-200 sm:text-sm lg:min-h-9">
+              <Phone size={14} className="text-emerald-200" aria-hidden/>+91 {person.numbers[0]}
+            </a>)}
+          <a href="#contact" className="hidden text-xs text-emerald-100 underline underline-offset-4 md:block">All contacts</a>
         </div>
       </div>
     </header>

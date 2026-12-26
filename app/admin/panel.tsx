@@ -5,7 +5,7 @@ import { toast } from "sonner"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { LogOut, Search } from "lucide-react"
-import { SunfoldMark } from "@/components/sunfold-mark"
+import { CompanyMark } from "@/components/company-mark"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -82,8 +82,8 @@ export function AdminPanel({people,userId,email}:{people:Person[];userId:string;
     .toLowerCase().includes(query.trim().toLowerCase()))
   const current=visible.find(p=>keyOf(p)===selected) ?? visible[0]
   return <div className="min-h-dvh bg-[#f5f8f6] text-emerald-950">
-    <header className="flex items-center gap-4 border-b bg-white px-5 py-4">
-      <a href="/" aria-label="Sunfold home" className="shrink-0 [&_svg]:size-9"><SunfoldMark/></a><strong>Admin Panel</strong>
+    <header className="flex flex-wrap items-center gap-2 border-b bg-white px-3 py-4 sm:gap-4 sm:px-5">
+      <a href="/" aria-label="H S Power Systems home" className="shrink-0"><CompanyMark/></a><strong className="hidden sm:inline">Admin Panel</strong>
       <div className="ml-auto"><LiveUpdates admin userId={userId}/></div>
       <span className="hidden truncate text-sm md:block">{email}</span>
       <Button variant="ghost" onClick={async()=>setError(await signOut())}><LogOut/>Sign out</Button>

@@ -24,7 +24,7 @@ const contacts = [
   {name:"city",label:"Installation city",type:"text",auto:"address-level2",icon:MapPin,placeholder:"City or town"},
 ] as const
 
-export function InstallationForm({selection,units,onSaved,account}:{account?:{id:string;email:string;name:string;phone:string};selection:{service:Service};units:number;onSaved:(id:string)=>void}) {
+export function InstallationForm({selection,units,onSaved,account,estimate}:{estimate?:string|null;account?:{id:string;email:string;name:string;phone:string};selection:{service:Service};units:number;onSaved:(id:string)=>void}) {
   const [location,setLocation] = useState<SiteLocation>()
   const [local,setLocal]=useState(false)
   const [receipt,setReceipt] = useState("")
@@ -37,7 +37,7 @@ export function InstallationForm({selection,units,onSaved,account}:{account?:{id
   const service = form.watch("service")
   const amc = service === "Solar AMC"
   const summary = amc ? "Share your system size, installation date and any changes in output. We’ll use these details to plan your maintenance quote." : account && service === "Home solar" ? "Include your monthly electricity use if you know it." : service === "Home solar"
-    ? "Estimated size of "+(units/120).toFixed(1)+" kW based on "+units+" kWh per month. Adjust usage in the calculator above."
+    ? (estimate ? "Estimated size of "+estimate+" kW for " : "Monthly usage: ")+units+" kWh per month. Adjust usage in the calculator above."
     : service === "Battery backup" ? "Tell us which appliances need backup and for how many hours."
     : "Include your operating hours and typical monthly electricity use if you know them."
   useEffect(()=>{
@@ -57,7 +57,7 @@ export function InstallationForm({selection,units,onSaved,account}:{account?:{id
         toast.info("Saved locally for testing",{description:"No follow-up has been scheduled."})
       } else {
         toast.success(account ? "Service request submitted" : "Enquiry submitted successfully", {
-          description:"We’ll contact you within 24 hours."
+          description:"Please keep your reference number."
         })
       }
       setLocal("local" in result)
@@ -77,16 +77,16 @@ export function InstallationForm({selection,units,onSaved,account}:{account?:{id
         {account ? <>
           <small>Service request</small>
           <h2>Request a <em>time slot</em></h2>
-          <p className="max-w-sm">Choose a service and include your preferred date and time in your message. We’ll contact you within 24 hours to confirm availability.</p>
+          <p className="max-w-sm">Choose a service and include your preferred date and time in your message. </p>
         </> : <>
           <small>Contact us</small>
           <h2>Any questions? <em>Reach out.</em></h2>
-          <p className="max-w-sm">Ask us about solar installation, pricing or maintenance. Leave your contact details and a message, and we’ll get back to you <strong>within 24 hours</strong>.</p>
+          <p className="max-w-sm">Ask us about solar installation, pricing or maintenance. Leave your contact details and a message.</p>
         </>}
         {!receipt && <div className="mt-7 border-l-2 border-emerald-600 pl-4">
           <strong>{service}</strong><p className="mt-1 max-w-sm text-sm">{summary}</p>
           <Button asChild variant="link" className="mt-2 px-0">
-            <a href={"data:text/plain;charset=utf-8,"+encodeURIComponent(download)} download="sunfold-plan.txt"><Download/>Download plan</a>
+            <a href={"data:text/plain;charset=utf-8,"+encodeURIComponent(download)} download="hs-power-systems-plan.txt"><Download/>Download plan</a>
           </Button>
         </div>}
       </div>
@@ -94,7 +94,7 @@ export function InstallationForm({selection,units,onSaved,account}:{account?:{id
         {receipt ? <div role="status" className="space-y-4">
           <CheckCircle2 className="size-12 text-primary"/>
           <h3>Request saved</h3>
-          <p>{local ? "Saved locally for testing. No follow-up has been scheduled." : "We’ll contact you by phone or email within 24 hours. Save your reference number for the call."}</p>
+          <p>{local ? "Saved locally for testing. No follow-up has been scheduled." : "Keep your reference number for follow-up."}</p>
           <p className="break-all">Reference number<br/>{receipt}</p>
           <Button onClick={()=>setReceipt("")}>Start another request</Button>
         </div> : <Form {...form}>

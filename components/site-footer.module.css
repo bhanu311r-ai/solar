@@ -13,7 +13,7 @@
 .footer a:hover {color:#94f2cd}
 .footer a:focus-visible {outline:2px solid #94f2cd;outline-offset:4px;border-radius:4px}
 .brand {color:white;font-size:30px;line-height:1;font-weight:800;letter-spacing:-1.6px}
-.brand svg {width:46px;height:auto}
+
 .footer p {color:#b7cfcb;line-height:1.65;font-size:14px;margin:16px 0 0}
 .intro p {max-width:275px;font-size:15px}
 .footer .quote {
@@ -41,3 +41,10 @@
   .footer h2 {font-size:15px;margin-bottom:10px}
   .bottom {font-size:12px}
 }
+.brand :global(.hs-mark) {height:94px;background:white;border-radius:12px;padding:8px 14px}
+.person {margin-top:16px}
+.person strong,.office strong {color:#fff}
+.office {display:flex;justify-content:space-between;gap:24px;border-top:1px solid #ffffff24;padding-block:24px;line-height:1.65}
+.office address {font-style:normal}
+.office span {white-space:nowrap}
+@media(max-width:720px){.office{flex-direction:column;gap:14px}}

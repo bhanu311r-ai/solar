@@ -4,7 +4,7 @@ import { ShieldCheck, UserRound } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
 import { UserForm } from "@/app/auth/user-form"
-import { SunfoldMark } from "./sunfold-mark"
+import { CompanyMark } from "./company-mark"
 import { AdminForm } from "@/app/auth/admin-form"
 
 export function Login({ admin = false, preview = false }) {
@@ -19,7 +19,7 @@ export function Login({ admin = false, preview = false }) {
         </Button>
       </DialogTrigger>
       <DialogContent className="auth-panel translate-x-0 translate-y-0">
-        <div className="auth-brand"><SunfoldMark/>Sunfold</div>
+        <div className="auth-brand"><CompanyMark/></div>
         {admin ? <AdminForm/> : <UserForm/>}
         {!admin && <p className="text-center text-xs">We save your device and browser details when you sign up or log in.</p>}
       </DialogContent>

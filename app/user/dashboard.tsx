@@ -4,7 +4,7 @@ import { useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
 import { Check, LogOut, MapPin, MessageSquare, Plus, RefreshCw, Sun } from "lucide-react"
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar"
-import { SunfoldMark } from "@/components/sunfold-mark"
+import { CompanyMark } from "@/components/company-mark"
 import { Button } from "@/components/ui/button"
 import { ProfileDialog } from "./profile-dialog"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -40,7 +40,7 @@ function Navigation({account,filter,select,list,currentId,onPick}:{
   const [failure,setFailure]=useState("")
   return <Sidebar className="border-emerald-950/10">
     <SidebarHeader className="p-5">
-      <a href="/" aria-label="Sunfold home" className="solar-brand flex items-center"><SunfoldMark/>Sunfold</a>
+      <a href="/" aria-label="H S Power Systems home" className="solar-brand flex items-center"><CompanyMark/></a>
     </SidebarHeader>
     <SidebarContent className="px-3">
       <Label htmlFor="request-status" className="px-2">My requests ({list.length})</Label>

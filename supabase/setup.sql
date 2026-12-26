@@ -1,4 +1,4 @@
--- Sunfold: empty project, six-table upgrade, or repeat run on the four-table schema.
+-- H S Power Systems: empty project, six-table upgrade, or repeat run on the four-table schema.
 -- Back up first. The six-table upgrade retires the old tables after moving their data.
 begin;
 set local search_path = pg_catalog, public;
@@ -113,7 +113,7 @@ begin
       or to_regclass('public.solar_attempts') is not null
       or not exists(select from information_schema.columns where table_schema='public'
         and table_name='solar_sessions' and column_name='admin_id') then
-    raise exception 'Unexpected Sunfold schema. No changes applied.';
+    raise exception 'Unexpected H S Power Systems schema. No changes applied.';
   end if;
 
   if present=0 or upgrade then

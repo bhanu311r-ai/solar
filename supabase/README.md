@@ -1,4 +1,4 @@
-# Sunfold database
+# H S Power Systems database
 
 The four application tables are user_profiles, admin_users, guests and solar_sessions. Supabase provides PostgreSQL and Realtime. The server uses NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY from .env.local. Never expose the secret key in the browser.
 

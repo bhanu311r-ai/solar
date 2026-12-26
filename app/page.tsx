@@ -1,5 +1,7 @@
 "use client"
 
+import { Experience, Associations } from "@/components/experience"
+import { ProjectExecution } from "@/components/project-execution"
 import { FieldServices } from "@/components/field-services"
 import { Sunrise } from "@/components/sunrise"
 
@@ -16,6 +18,7 @@ import type { Service } from "@/lib/installation"
 import { CustomerAccess, Requirements } from "@/components/customer-sections"
 import { SolarFaq } from "@/components/solar-faq"
 import { Label } from "@/components/ui/label"
+import { Input } from "@/components/ui/input"
 import { Slider } from "@/components/ui/slider"
 
 export default function Home() {
@@ -35,7 +38,9 @@ export default function Home() {
   },[])
   const [reference,setReference] = useState("")
   const [units,setUnits] = useState(360)
-  const size = (units / 120).toFixed(1)
+  const [yieldInput,setYieldInput] = useState("")
+  const production = Number(yieldInput)
+  const size = production > 0 && Number.isFinite(units/production) ? (units/production).toFixed(1) : null
   const [selection,setSelection] = useState<{service:Service}>({service:"Home solar"})
   function choose(service:Service) { setSelection({service}) }
   return <>
@@ -44,33 +49,39 @@ export default function Home() {
       <section id="home">
         <div className="wrap grid items-center lg:grid-cols-[46%_54%]">
           <div className="hero-copy pt-12 lg:py-20">
-            <span className="tag"><Sun size={17}/> Rooftop solar</span>
-            <h1>Power your<br className="hidden lg:block"/> home<br className="lg:hidden"/> with<br className="hidden lg:block"/> <em>sunshine.</em></h1>
-            <p className="max-w-md text-lg">Find the right rooftop solar system for your home or business.</p>
+            <span className="tag"><Sun size={17}/> H S Power Systems</span>
+            <h1>Solar EPC <em>and maintenance</em></h1>
+            <p className="max-w-md text-lg">From engineering and installation to commissioning and maintenance, we serve industrial, commercial, institutional and residential customers.</p>
             <div className="hero-actions mt-8 flex flex-wrap items-center gap-6">
-              <Button asChild><a href="#calculator">Size my system <ArrowUpRight size={19}/></a></Button>
-              <a className="inline-flex items-center gap-2 font-semibold" href="#industrial">Solutions <ArrowRight size={17}/></a>
+              <Button asChild><a href="#plan">Send enquiry <ArrowUpRight size={19}/></a></Button>
+              <a className="inline-flex items-center gap-2 font-semibold" href="#projects">Our projects <ArrowRight size={17}/></a>
             </div>
           </div>
           <Sunrise/>
         </div>
       </section>
+      <Experience/>
+      <ProjectExecution/>
+      <Associations/>
       <SolarSolutions choose={choose}/>
+      <FieldServices choose={choose}/>
       <section className="wrap blockspace grid items-center gap-8 md:grid-cols-2" id="calculator">
         <div><small>Home solar calculator</small><h2>What size do you need?</h2>
           <Label id="usage-label">Monthly usage: {units} kWh</Label>
           <Slider aria-labelledby="usage-label" className="my-2 h-11" min={60} max={1800} step={30} value={[units]} onValueChange={([value])=>setUnits(value)}/>
-          <p>Assumes 120 kWh per installed kW each month. Actual output depends on shade, location and roof angle.</p>
+          <Label htmlFor="monthly-yield">Expected monthly generation per kW (kWh)</Label>
+          <Input id="monthly-yield" type="number" min="0" step="any" inputMode="decimal" value={yieldInput} onChange={e=>setYieldInput(e.target.value)} className="my-3 h-12" placeholder="Enter a site-specific estimate"/>
+          <p>Use the expected output from your site assessment. We divide your monthly use by this figure.</p>
         </div>
         <article><PanelsTopLeft className="tile"/><h3>Estimated system size</h3>
-          <output className="my-5 block text-5xl font-bold">{size} kW</output>
+          <output className={size ? "my-5 block text-5xl font-bold" : "my-5 block"}>{size ? size+" kW" : "Enter the expected generation to calculate a size."}</output>
           <Button asChild><a href="#plan" onClick={()=>choose("Home solar")}>Request installation <ArrowRight size={18}/></a></Button>
         </article>
       </section>
-      <FieldServices choose={choose}/>
-      <Requirements/>
-      <InstallationForm onSaved={setReference} selection={selection} units={units}/>
+
       <SolarFaq/>
+      <Requirements/>
+      <InstallationForm onSaved={setReference} selection={selection} estimate={size} units={units}/>
       <CustomerAccess reference={reference}/>
     </main>
     <SiteFooter/>

@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-export const services = ["Home solar", "Industrial solar", "Business solar", "Battery backup", "Solar AMC"] as const
+export const services = ["Home solar", "Industrial solar", "Business solar", "Battery backup", "Solar AMC", "Solar EPC", "Installation and commissioning", "Solar O&M", "Online UPS and inverters", "Stabilizers and APFC panels"] as const
 export type Service = typeof services[number]
 
 const text = (label: string) => z.string().trim().min(2, "Enter your " + label + ".")

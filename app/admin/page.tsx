@@ -5,7 +5,7 @@ import { createServiceClient } from "@/lib/supabase/service"
 import { customerRequests } from "../user/requests"
 import { AdminPanel } from "./panel"
 
-export const metadata={title:"Request management | Sunfold"}
+export const metadata={title:"Request management | H S Power Systems"}
 
 export default async function AdminPage(){
   await connection()

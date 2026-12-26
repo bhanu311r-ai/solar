@@ -14,12 +14,12 @@ export function Requirements() {
       <div className="wrap blockspace grid items-center gap-8 lg:grid-cols-[42%_1fr] lg:gap-20">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-emerald-200/10 px-4 py-2 text-sm font-semibold text-emerald-200">
-            <Clock3 size={17} aria-hidden/>24-hour follow-up
+            <Clock3 size={17} aria-hidden/>Project enquiries
           </span>
           <h2 id="requirements-heading">Share your <span className="text-[#96f3cf]">requirements.</span></h2>
-          <p className="max-w-md text-[#d1e8e6]">Submit the installation form and we’ll get in touch by phone or email within 24 hours. No account needed.</p>
+          <p className="max-w-md text-[#d1e8e6]">Send your project details to H S Power Systems. No account needed.</p>
           <Button asChild className="mt-6 h-12 w-full rounded-full bg-[#9ff6db] px-6 font-semibold text-[#092e33] hover:bg-emerald-100 sm:w-auto">
-            <a href="#plan">Fill in my requirements <ArrowDown aria-hidden/></a>
+            <a href="#plan">Start an enquiry <ArrowDown aria-hidden/></a>
           </Button>
         </div>
         <ol className="grid gap-6">
@@ -54,7 +54,7 @@ export function CustomerAccess({reference}:{reference:string}) {
             <UserRound className="size-11 rounded-2xl bg-emerald-50 p-2.5 text-primary" aria-hidden/>
             <h3 className="m-0">Log in to request a slot</h3>
           </div>
-          <p className="my-4">Log in or sign up, then choose <strong>New Request</strong>. Select your service and add your preferred date and time under <strong>Your message</strong>. We’ll contact you within 24 hours to confirm availability.</p>
+          <p className="my-4">Log in or sign up, then choose <strong>New Request</strong>. Select your service and add your preferred date and time under <strong>Your message</strong>. </p>
           <Login preview/>
           <Button asChild variant="link" className="mt-2 h-auto min-h-11 w-full whitespace-normal text-center"><a href="/user">Already signed in? Open my dashboard</a></Button>
         </div>

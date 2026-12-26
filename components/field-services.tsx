@@ -21,12 +21,12 @@ const photos = [
 
 const services = [
   {
-    label: "Installation", quote: "Every roof has its own rhythm. We start with the way you use power.",
-    details: ["Roof survey, shade assessment and system sizing", "Panel mounting, inverter setup and wiring", "Output checks and a walkthrough of your system"],
+    label: "Installation", quote: "Solar EPC and turnkey project execution",
+    details: ["Project planning and documentation", "Construction and electrical safety compliance", "Production testing and commissioning checks"],
   },
   {
-    label: "AMC", quote: "The first day of power is just the beginning.",
-    details: ["Scheduled panel cleaning and visual inspections", "Inverter checks and a review of energy output", "Service reports and recommendations for repairs"],
+    label: "AMC", quote: "Operation and maintenance services",
+    details: ["Lifecycle maintenance support", "Performance monitoring", "Coordination across multiple sites"],
   },
 ]
 
@@ -65,14 +65,14 @@ export function FieldServices({choose}:{choose:(service:Service)=>void}) {
         </div>
         <div aria-live="polite">
           <h3 className="mt-7 text-2xl">{mode?"Annual Maintenance Contract":"Solar installation"}</h3>
-          <blockquote className="my-4 max-w-md font-serif text-xl italic text-emerald-800">“{service.quote}”</blockquote>
+          <p className="my-4 text-lg">{service.quote}</p>
           <ul className="mb-7 space-y-3 text-sm">
             {service.details.map(line=><li key={line} className="flex items-center gap-3">
               <Check className="size-5 shrink-0 rounded-full bg-emerald-100 p-1 text-emerald-900"/>{line}
             </li>)}
           </ul>
         </div>
-        <Button asChild className="h-12 rounded-full px-6"><a href="#plan" onClick={()=>choose(mode?"Solar AMC":"Industrial solar")}>
+        <Button asChild className="h-12 rounded-full px-6"><a href="#plan" onClick={()=>choose(mode?"Solar AMC":"Installation and commissioning")}>
           {mode?"Request an AMC quote":"Get an installation quote"}<ArrowUpRight/>
         </a></Button>
       </div>

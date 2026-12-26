@@ -5,7 +5,7 @@ import { customerRequests } from "./requests"
 import { Dashboard } from "./dashboard"
 import "./user.css"
 
-export const metadata = {title:"My requests | Sunfold"}
+export const metadata = {title:"My requests | H S Power Systems"}
 export const dynamic = "force-dynamic"
 
 export default async function CustomerPage() {

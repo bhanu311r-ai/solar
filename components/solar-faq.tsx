@@ -3,26 +3,16 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button"
 
 const questions = [
-  {
-    icon: House, id: "roof", title: "Is my roof suitable for solar?",
-    answer: "Start with the areas that get direct sunlight for most of the day. A site survey checks how much space is usable, where shadows fall and whether the roof can support the panels.",
-  },
-  {
-    icon: CloudSun, id: "clouds", title: "Do panels work on cloudy days?",
-    answer: "Yes. Panels still capture light through clouds, but they generate less electricity than on a clear day.",
-  },
-  {
-    icon: BatteryCharging, id: "battery", title: "Do I need a battery?",
-    answer: "You can use solar power during the day without a battery if you’re connected to the grid. For power during outages, ask about a battery and an inverter that supports backup.",
-  },
-  {
-    icon: ReceiptText, id: "usage", title: "Where can I find my monthly usage?",
-    answer: "Look for “units consumed” or “kWh” on your electricity bill. If your usage changes with the seasons, use the average from your last 12 monthly bills.",
-  },
-  {
-    icon: Factory, id: "factory", title: "What do I need for a factory assessment?",
-    answer: "Gather recent electricity bills, your shift schedule and a roof plan if you have one. Hourly meter readings help show how much of your demand falls during daylight hours.",
-  },
+  {icon: House, id: "roof", title: "What types of solar plants do you install?",
+    answer: "We work on ground-mounted plants, RCC and metal rooftops, and solar carports."},
+  {icon: CloudSun, id: "systems", title: "Do you offer off-grid and hybrid systems?",
+    answer: "Yes. H S Power Systems handles on-grid, off-grid and hybrid solar systems."},
+  {icon: Factory, id: "regions", title: "Where do you operate?",
+    answer: "Our office is in Rampally, Hyderabad. We serve Andhra Pradesh, Telangana and Karnataka."},
+  {icon: ReceiptText, id: "amc", title: "What support is available after installation?",
+    answer: "We offer operations and maintenance, performance monitoring and annual maintenance contracts (AMC)."},
+  {icon: BatteryCharging, id: "power", title: "What other power equipment do you supply?",
+    answer: "Our expertise includes online UPS systems, inverters, batteries, stabilizers and APFC panels."},
 ]
 
 export function SolarFaq() {
@@ -32,7 +22,7 @@ export function SolarFaq() {
         <small>FAQs</small>
         <h2 id="faq-title">Solar questions,<br/><em>answered.</em></h2>
         <Button asChild variant="outline" className="h-11 rounded-full px-5 text-primary">
-          <a href="#calculator">Estimate your system size <ArrowUpRight aria-hidden/></a>
+          <a href="#contact">Contact our team <ArrowUpRight aria-hidden/></a>
         </Button>
       </div>
       <Accordion type="single" collapsible defaultValue="roof" className="grid gap-3">

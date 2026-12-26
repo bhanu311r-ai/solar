@@ -9,20 +9,20 @@ import { Card } from "@/components/ui/card"
 const options = [
   {
     title: "Home solar", icon: House,
-    use: "For houses and villas",
+    use: "Residential rooftops and apartments",
     details: [
-      ["Power use", "Run appliances, fans and air conditioning during daylight hours."],
-      ["System design", "We check your electricity bills, roof space and shade to plan the panel layout."],
-      ["What to prepare", "Bring a recent bill and photos of your roof. List any appliances you want to keep running during outages."]
+      ["Installation", "RCC and rooftop solar plants."],
+      ["System options", "On-grid, off-grid and hybrid solar systems."],
+      ["Power backup", "Online UPS, inverters and battery solutions."]
     ]
   },
   {
     title: "Industrial solar", icon: Factory,
-    use: "For factories and warehouses",
+    use: "Manufacturing, retail and cold storage",
     details: [
-      ["Power use", "Supply part of the electricity used by production lines, cooling systems and lighting during daytime shifts."],
-      ["System design", "We review your shift schedule, daytime demand, roof structure and electrical connection."],
-      ["What to prepare", "Gather recent bills, a roof plan and hourly power readings if available. Note any limits on installation hours."]
+      ["Installation", "Ground-mounted, metal roof and carport solar plants."],
+      ["Project execution", "Turnkey EPC, installation and commissioning across multiple sites."],
+      ["Ongoing support", "Performance monitoring, operation and maintenance, and annual maintenance contracts."]
     ]
   }
 ] as const
@@ -55,10 +55,10 @@ export function SolarSolutions({ choose }: { choose: (name: Service) => void }) 
       </SolarScene>
       <div className="lg:pl-6">
         <span className="tag"><Factory size={17}/> Industrial solar</span>
-        <h2>Put your factory roof <em>to work.</em></h2>
-        <p>We design and install rooftop solar for factories and warehouses. We match the system to your daytime electricity use and plan the work around your production schedule.</p>
+        <h2>Industrial solar <em>and power systems</em></h2>
+        <p>We plan and execute projects across multiple sites, from documentation and construction through testing and commissioning.</p>
         <ul className="my-6 grid gap-3">
-          {["Survey the roof and review your energy use", "Design the panel layout and inverter system", "Install, test and show your team how to monitor output"].map(step =>
+          {["On-grid, off-grid and hybrid solar systems", "Online UPS, inverters and batteries", "Stabilizers and APFC panels"].map(step =>
             <li key={step} className="flex items-start gap-3 font-medium"><CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary"/>{step}</li>)}
         </ul>
         <Button asChild className="h-12 rounded-full px-6">
