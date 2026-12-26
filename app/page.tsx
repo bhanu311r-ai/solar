@@ -51,7 +51,7 @@ export default function Home() {
           <div className="hero-copy pt-12 lg:py-20">
             <span className="tag"><Sun size={17}/> H S Power Systems</span>
             <h1>Solar EPC <em>and maintenance</em></h1>
-            <p className="max-w-md text-lg">From engineering and installation to commissioning and maintenance, we serve industrial, commercial, institutional and residential customers.</p>
+            <p className="max-w-md text-lg"><span className="lg:hidden">We design, install and maintain solar systems for homes and businesses.</span><span className="hidden lg:inline">From engineering and installation to commissioning and maintenance, we serve industrial, commercial, institutional and residential customers.</span></p>
             <div className="hero-actions mt-8 flex flex-wrap items-center gap-6">
               <Button asChild><a href="#plan">Send enquiry <ArrowUpRight size={19}/></a></Button>
               <a className="inline-flex items-center gap-2 font-semibold" href="#projects">Our projects <ArrowRight size={17}/></a>
@@ -74,7 +74,7 @@ export default function Home() {
           <p>Use the expected output from your site assessment. We divide your monthly use by this figure.</p>
         </div>
         <article><PanelsTopLeft className="tile"/><h3>Estimated system size</h3>
-          <output className={size ? "my-5 block text-5xl font-bold" : "my-5 block"}>{size ? size+" kW" : "Enter the expected generation to calculate a size."}</output>
+          <output data-result={!!size} className={size ? "my-5 block text-5xl font-bold" : "my-5 block"}>{size ? size+" kW" : "Enter the expected generation to calculate a size."}</output>
           <Button asChild><a href="#plan" onClick={()=>choose("Home solar")}>Request installation <ArrowRight size={18}/></a></Button>
         </article>
       </section>

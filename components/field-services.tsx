@@ -11,6 +11,7 @@ import crew from "@/public/field/crew.png"
 import sunset from "@/public/field/sunset.png"
 import array from "@/public/field/array.png"
 import styles from "./field-services.module.css"
+import { useVisibleCarousel } from "./use-visible-carousel"
 
 const photos = [
   [mounting, "Two installers carrying a module across the roof", "Positioning the panels"],
@@ -34,6 +35,7 @@ export function FieldServices({choose}:{choose:(service:Service)=>void}) {
   const [index,setIndex]=useState(0)
   const [mode,setMode]=useState(0)
   const [api,setApi]=useState<CarouselApi>()
+  const visible = useVisibleCarousel(api)
   const [playing,setPlaying]=useState(false)
   const [hover,setHover]=useState(false)
 
@@ -49,10 +51,10 @@ export function FieldServices({choose}:{choose:(service:Service)=>void}) {
     return ()=>{api.off("select",sync).off("reInit",sync).off("pointerDown",stop)}
   },[api])
   useEffect(()=>{
-    if(!api || !playing || hover) return
+    if(!api || !visible || !playing || hover) return
     const timer=setInterval(()=>api.scrollNext(),4000)
     return ()=>clearInterval(timer)
-  },[api,playing,hover])
+  },[api,playing,hover,visible])
   const service=services[mode]
   return <section id="services" aria-labelledby="field-title" className={styles.section}>
     <div className="wrap blockspace grid items-center gap-10 lg:grid-cols-[.9fr_1.1fr]">

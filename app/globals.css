@@ -220,7 +220,9 @@ summary {font-size:19px;font-weight:600}
   .tile {width:44px;height:44px;padding:10px;border-radius:13px}
   #calculator .tile {float:right}
   #calculator h3 {margin:0;max-width:75%}
-  #calculator output {font-size:36px;margin-block:16px}
+  #calculator output {font-size:16px;line-height:1.5;margin-block:16px;overflow-wrap:anywhere}
+  #calculator output[data-result="true"] {font-size:36px;line-height:1.15}
+  #calculator input,.auth-panel input {font-size:16px;min-height:46px}
   #calculator [role="slider"] {width:24px;height:24px}
   #plan h3 {margin:0}
   #plan form {gap:16px}
@@ -426,4 +428,66 @@ summary {font-size:19px;font-weight:600}
 @media (min-width:1024px) and (max-width:1250px) {
   .solar-header .solar-link {padding-inline:8px;font-size:13px}
   .solar-header .account-link {padding-inline:10px;font-size:13px}
+}
+
+@media(max-width:1023px) {
+  .mobile-menu {max-height:100dvh;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  .mobile-menu nav {flex-shrink:0}
+  .mobile-menu .solar-link {width:100%;flex-direction:row}
+  [aria-roledescription="carousel"] > .overflow-hidden {touch-action:pan-y pinch-zoom}
+  .solar-phones a {min-height:44px}
+  html {scroll-padding-top:108px}
+  #home h1 {font-size:clamp(30px,min(9vw,5.7svh),50px);text-wrap:balance}
+  #execution button[aria-label^="Enlarge"] img {transform:none}
+  #execution .flex.flex-wrap {gap:12px}
+  #execution [aria-roledescription="slide"] {min-width:0}
+  .auth-panel > button.absolute {width:44px;height:44px;display:grid;place-items:center}
+  input,textarea,select {scroll-margin-bottom:20px}
+}
+@media(max-width:1023px) and (max-height:700px) {
+  .mobile-menu .solar-link {min-height:44px;padding-block:9px}
+  .mobile-menu .solar-brand {padding-bottom:8px}
+  .mobile-menu .hs-mark {height:46px}
+  .mobile-menu {gap:10px}
+}
+@media(max-width:1023px) and (prefers-reduced-motion:no-preference) {
+  .mobile-menu[data-state="open"] {animation:show-nav .22s cubic-bezier(.2,.8,.2,1)}
+  .mobile-menu[data-state="closed"] {animation:hide-nav .16s ease-in forwards}
+}
+@keyframes show-nav {from {transform:translateX(100%)} to {transform:translateX(0)}}
+@keyframes hide-nav {to {transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce) {
+  .mobile-menu,.project-viewer,.auth-panel {animation:none!important;transition:none!important}
+}
+@media(max-width:767px) {
+  #home {
+    background:radial-gradient(ellipse at 50% 44%,#15596a 0%,transparent 57%),
+      linear-gradient(158deg,#041423,#092c3a 64%,#051e2c);
+  }
+  #home h1 {letter-spacing:-.048em;line-height:1.09}
+  #home h1 em {
+    background:linear-gradient(110deg,#c5ffe1,#76eaca 64%,#9ce5ff);
+    color:transparent;background-clip:text;
+  }
+  #home .hero-copy p {max-width:34ch;text-wrap:balance;color:#d5e8ed;font-size:clamp(14px,4vw,16px)}
+  #home .hero-actions {width:100%;max-width:390px;margin-inline:auto;gap:10px;flex-wrap:nowrap}
+  #home .hero-actions a {flex:1;min-height:48px;border-radius:16px;padding-inline:6px;font-weight:650}
+  #home .hero-actions a:first-child {background:linear-gradient(110deg,#bcffda,#72e5cf);box-shadow:0 6px 20px #47dec81a}
+  #home .hero-actions a:last-child {justify-content:center;border:1px solid #b5e8fa50;background:#ffffff08}
+  #home .hero-actions a:active,.solar-phones a:active {opacity:.77}
+  #company .hs-total {padding:18px;border-radius:18px;background:linear-gradient(105deg,#e4faf0,#e7f5ff);gap:14px}
+  #company .hs-total strong {font-size:clamp(34px,10vw,46px)}
+  #company .hs-total > span {line-height:1.35}
+  #projects .hs-sectors > div {grid-template-columns:42px 1fr;align-items:center}
+  #projects .hs-sectors svg {grid-row:1/3;align-self:start;background:#dff2ea;padding:10px;width:42px;height:42px;border-radius:14px}
+}
+@media(max-width:639px) {
+  #execution [aria-roledescription="carousel"] {display:flex;flex-direction:column;gap:18px}
+  #execution .gallery-header {display:contents}
+  #execution .gallery-controls {order:3;align-items:center}
+  #execution .gallery-controls button {background:#ffffff0d}
+  #execution .gallery-controls button:active {background:#9df3d5;color:#062633}
+}
+@media(forced-colors:active) {
+  #home h1 em {color:CanvasText}
 }

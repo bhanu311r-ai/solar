@@ -24,3 +24,10 @@
 @media (prefers-reduced-motion:reduce) {
   .frame {transition:none}
 }
+@media(max-width:1023px) {
+  .frame[data-layer="0"] img {filter:none}
+  .frame {transition:transform .28s ease-out,opacity .28s ease-out}
+}
+@media(prefers-reduced-motion:reduce) {
+  .frame {transition:none}
+}

@@ -32,7 +32,7 @@ export function Sunrise() {
     const img=photo.current!
     const ctx=el.getContext("2d")
     if(!ctx) return
-    let frame=0, last=0, visible=false
+    let frame=0, last=0, visible=false, lastPhase=-1
     function draw(now:number) {
       if(!visible || document.hidden || !img.naturalWidth) return
       if(last && now-last<32) {
@@ -43,8 +43,11 @@ export function Sunrise() {
       last=now
       renderSolar(ctx!,img,clock.current)
       const next=clock.current<4 ? 0 : clock.current<6.6 ? 1 : 2
-      setPhase(next)
-      setReady(true)
+      if (lastPhase !== next) {
+        if (lastPhase === -1) setReady(true)
+        lastPhase = next
+        setPhase(next)
+      }
       if(!paused && !reduced) frame=requestAnimationFrame(draw)
     }
     function restart() {
@@ -57,11 +60,20 @@ export function Sunrise() {
       restart()
     })
     observer.observe(el)
+    const resize = new ResizeObserver(([entry])=>{
+      const pixels = Math.min(800, Math.round(entry.contentRect.width * Math.min(devicePixelRatio, 1.6)))
+      if (!pixels || pixels === el.width) return
+      el.width = el.height = pixels
+      ctx.setTransform(pixels/800,0,0,pixels/800,0,0)
+      restart()
+    })
+    resize.observe(el)
     img.addEventListener("load",restart)
     document.addEventListener("visibilitychange",restart)
     return ()=>{
       cancelAnimationFrame(frame)
       observer.disconnect()
+      resize.disconnect()
       img.removeEventListener("load",restart)
       document.removeEventListener("visibilitychange",restart)
     }

@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { useEffect, useState } from "react"
 import { Expand, Pause, Play } from "lucide-react"
+import { useVisibleCarousel } from "./use-visible-carousel"
 import { Button } from "@/components/ui/button"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel"
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
@@ -23,6 +24,8 @@ const photos = [
 
 export function ProjectExecution() {
   const [api, setApi] = useState<CarouselApi>()
+  const visible = useVisibleCarousel(api)
+  const [current, setCurrent] = useState(0)
   const [paused, setPaused] = useState(false)
   const [viewing, setViewing] = useState(false)
   const [dragging, setDragging] = useState(false)
@@ -33,30 +36,39 @@ export function ProjectExecution() {
 
   useEffect(() => {
     if (!api) return
+    const sync = () => setCurrent(api.selectedScrollSnap())
+    sync()
+    api.on("select", sync)
     const down = () => setDragging(true)
     const up = () => setDragging(false)
     api.on("pointerDown", down).on("pointerUp", up)
-    return () => { api.off("pointerDown", down).off("pointerUp", up) }
+    return () => { api.off("select", sync).off("pointerDown", down).off("pointerUp", up) }
   }, [api])
 
   useEffect(() => {
-    if (!api || paused || viewing || dragging) return
+    if (!api || !visible || paused || viewing || dragging) return
     const timer = window.setInterval(() => {
       if (!document.hidden) api.scrollNext()
     }, 3500)
     return () => window.clearInterval(timer)
-  }, [api, paused, viewing, dragging])
+  }, [api, paused, viewing, dragging, visible])
 
   return (
     <section id="execution" aria-labelledby="execution-title" className="bg-[#062633] text-white">
       <div className="wrap blockspace">
         <Carousel setApi={setApi} opts={{ align: "start", loop: true, duration: 35 }} aria-label="Project photographs">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div className="gallery-header mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="mb-2 text-xs font-bold uppercase tracking-[.18em] text-emerald-200">H S Power Systems · {photos.length} photos</p>
+              <p className="mb-2 text-xs font-bold uppercase tracking-[.18em] text-emerald-200">H S Power Systems &middot; {photos.length} photos</p>
               <h2 id="execution-title" className="text-white">Project Execution</h2>
             </div>
-            <div className="flex gap-2">
+            <div className="gallery-controls flex gap-2">
+              <div className="mr-auto flex items-center gap-3 text-sm tabular-nums sm:hidden">
+                <span>{current + 1} / {photos.length}</span>
+                <span className="h-1 w-[15vw] overflow-hidden rounded-full bg-white/20" aria-hidden>
+                  <span className="block h-full origin-left rounded-full bg-emerald-200 motion-safe:transition-transform" style={{transform: `scaleX(${(current + 1) / photos.length})`}}/>
+                </span>
+              </div>
               <Button variant="outline" size="icon" className="size-11 rounded-full border-white/40 bg-transparent text-white hover:bg-white hover:text-teal-950"
                 aria-label={paused ? "Play slideshow" : "Pause slideshow"} onClick={() => setPaused(!paused)}>
                 {paused ? <Play/> : <Pause/>}
@@ -86,8 +98,8 @@ export function ProjectExecution() {
                       </div>
                     </DialogContent>
                   </Dialog>
-                  <div className="mt-4 flex gap-3 text-sm font-medium">
-                    <span className="text-emerald-200">{String(index + 1).padStart(2,"0")}</span>
+                  <div className="mt-3 flex min-h-10 gap-3 text-sm font-medium sm:mt-4 sm:min-h-0">
+                    <span className="hidden text-emerald-200 sm:inline">{String(index + 1).padStart(2,"0")}</span>
                     {caption}
                   </div>
                 </CarouselItem>
