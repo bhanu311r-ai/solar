@@ -2,32 +2,3 @@
   background: radial-gradient(ellipse at 78% 44%, #c8ebdb, transparent 46%), #f6faf7;
   overflow: clip;
 }
-.gallery {max-width:680px;margin:auto}
-.frame {
-  aspect-ratio:4/3;
-  padding:1.5%;
-  border-radius:5% / 7%;
-  background:linear-gradient(135deg,#fff,#dbece5,#fff);
-  box-shadow:0 3px #afc7bf,0 17px 28px -14px #092e3366;
-  transition:transform .45s ease,opacity .45s;
-  transform:perspective(850px) rotateX(3deg) scale(.98);
-}
-.frame[data-layer="1"] {transform:perspective(850px) rotateY(-32deg) scale(.84)}
-.frame[data-layer="3"] {transform:perspective(850px) rotateY(32deg) scale(.84)}
-.frame[data-layer="2"] {transform:scale(.8)}
-.frame:not([data-layer="0"]) {opacity:.72}
-.window {position:relative;overflow:hidden;height:100%;border-radius:4% / 5%}
-.window img {width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(1.06)}
-.frame[data-layer="0"] img {filter:url("#field-detail") contrast(1.06) saturate(1.06)}
-.window[data-photo="0"] img {position:absolute;width:100%;left:0;top:-4%;height:214%;max-width:none}
-.window[data-photo="1"] img {position:absolute;width:216%;left:-5%;top:50%;height:auto;transform:translateY(-49.5%);max-width:none}
-@media (prefers-reduced-motion:reduce) {
-  .frame {transition:none}
-}
-@media(max-width:1023px) {
-  .frame[data-layer="0"] img {filter:none}
-  .frame {transition:transform .28s ease-out,opacity .28s ease-out}
-}
-@media(prefers-reduced-motion:reduce) {
-  .frame {transition:none}
-}
